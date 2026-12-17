@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple, responsive full-stack note-taking application." />
+  <title>Quick Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Quick Notes home">
+        <span class="brand-mark">✎</span>
+        <span>quick<span class="brand-accent">notes</span></span>
+      </a>
+      <span class="saved-label"><span class="status-dot"></span> Your notes are saved</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1>Ideas worth<br><span>remembering.</span></h1>
+          <p class="hero-copy">Capture a thought, make a plan, or save a little inspiration. It all starts here.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card art-card-back"></div>
+          <div class="art-card art-card-front">
+            <span class="art-spark">✦</span>
+            <span class="art-line long"></span><span class="art-line"></span><span class="art-line short"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Notes workspace">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>My notes <span id="note-count" class="count-pill">0</span></h2>
+          </div>
+          <div class="search-wrap">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search your notes..." aria-label="Search notes" />
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <div class="editor-top">
+            <div>
+              <span class="editor-icon">＋</span>
+              <strong id="form-heading">Create a note</strong>
+            </div>
+            <span class="editor-hint">A small thought can become something big.</span>
+          </div>
+          <form id="note-form">
+            <label class="sr-only" for="title-input">Note title</label>
+            <input id="title-input" maxlength="100" placeholder="Give your note a title..." required />
+            <label class="sr-only" for="content-input">Note content</label>
+            <textarea id="content-input" rows="3" maxlength="5000" placeholder="Start writing your thoughts here..." required></textarea>
+            <div class="form-footer">
+              <span id="char-count">0 / 5000</span>
+              <div class="form-actions">
+                <button type="button" id="cancel-edit" class="button button-quiet hidden">Cancel</button>
+                <button type="submit" id="save-button" class="button button-primary"><span>＋</span> Save note</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <div id="notes-grid" class="notes-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">✧</div>
+          <h3>No notes just yet</h3>
+          <p>Your next great idea deserves a place. Create your first note above.</p>
+        </div>
+        <div id="no-results" class="empty-state hidden">
+          <div class="empty-icon">⌕</div>
+          <h3>No matching notes</h3>
+          <p>Try another search term.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>Made for your thoughts. <span>✦</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

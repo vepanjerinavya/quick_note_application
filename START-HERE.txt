@@ -1,0 +1,13 @@
+QUICK NOTE APPLICATION - START HERE
+
+1. Extract this ZIP file.
+2. Open the extracted folder in VS Code.
+3. Open Terminal > New Terminal.
+4. Run: npm install
+5. Run: npm start
+6. Open: http://localhost:3000
+
+Read README.md for the project structure, API endpoints, GitHub upload,
+and deployment guidance.
+
+The app stores notes in data/notes.json.
